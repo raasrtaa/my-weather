@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyWeather: prakiraan cuaca</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-adegan="berawan">
+<div id="latar" aria-hidden="true"><div class="surya"></div><div class="awan"></div><div class="awan dua"></div>
+<svg class="kota" viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 160V110h50V90h30v30h40V70h25v45h55V95h70v20h30V55h18v60h60V85h45v30h70l30-35 30 35h50V65h35v50h55V92h80v23h40V45h22v70h65V88h50v27h60V75h40v40h60V98h70v62Z"/></svg>
+<canvas id="tetes"></canvas></div>
+<main>
+<header><div class="merek"><div><b>MyWeather</b><small>Prakiraan Cuaca</small></div></div>
+<div class="aksi"><button id="muat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><span>Muat ulang</span></button>
+<details><summary aria-label="Menu"><i></i><i></i><i></i></summary><nav><button id="lokasi">Gunakan lokasi saya</button><a href="#sorotan">Sorotan hari ini</a></nav></details></div></header>
+<section class="utama">
+<div class="kiri">
+<small id="jam"></small><h1 id="tanggal">Memuat…</h1>
+<a class="peringatan" href="https://www.bmkg.go.id/" target="_blank" rel="noopener"><span>!</span><div>Peringatan dini cuaca BMKG<small>Baca selengkapnya</small></div></a>
+</div>
+<div class="tengah"><div id="ikon"></div><p id="kondisi"></p><div id="suhu">--° C</div>
+<form id="cari" autocomplete="off" role="search"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><label><input id="kata" type="search" placeholder="Cari kelurahan atau kecamatan…" aria-label="Cari wilayah"><svg class="cari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><button type="submit" class="tombolCari">Cari</button></label><ul id="saran" hidden></ul></form>
+<p id="lokasiTeks" aria-live="polite"></p>
+</div>
+<div class="saranKartu" id="saranKartu">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<g class="rintik" stroke="#3f8fe0" stroke-width="3" stroke-linecap="round"><path d="M22 40l-4 14M48 12l-4 14M165 30l-4 14M182 82l-4 14M24 105l-4 14M150 8l-4 14"/></g>
+<ellipse cx="100" cy="188" rx="46" ry="6" fill="#1f2a4826"/>
+<g class="orang">
+<path class="kaki" d="M94 134l-8 48h-10" /><path class="kaki dua" d="M108 134l8 48h11"/>
+<path d="M82 90q18-12 36 0l-5 48h-28Z" fill="#2b3a67"/>
+<circle cx="100" cy="70" r="14" fill="#f2c29b"/><path d="M86 70q-1-18 15-17t14 13q-16 1-22-7-1 8-7 11Z" fill="#2a2230"/>
+<path d="M114 96l12 14-10 8" fill="none" stroke="#2b3a67" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="payung"><path d="M117 118V44" stroke="#4a4a58" stroke-width="4" stroke-linecap="round"/><path d="M52 52C56 4 160 0 176 50q-15-10-31 0-15-10-31 0-15-10-31 0-15-9-31 2Z" fill="#e85d4a"/></g>
+</g></svg>
+<p id="nasihat">Memuat saran…</p>
+</div>
+</section>
+<section class="kaca detail"><h2>Detail</h2>
+<div class="rinci"><div><small>Tertinggi / Terendah</small><p><span id="maks">--</span> / <span id="min">--</span></p></div><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0Z"/></svg></div>
+<div class="rinci"><div><small>Curah hujan</small><p id="hujan">--</p></div><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.500 0 0 1 0 7M8 18l-1 3M13 18l-1 3M18 18l-1 3"/></svg></div>
+<div class="rinci"><div><small>Angin</small><p id="angin">--</p></div><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a2.500 2.500 0 1 0-2.500-2.500M3 12h15a3 3 0 1 1-3 3M3 16h6a2 2 0 1 1-2 2"/></svg></div>
+<div class="rinci" id="barisModel" hidden><div><small>Prediksi model: total hari ini</small><p id="model"></p></div><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.500 3.500 0 0 1 0 7Z"/></svg></div>
+</section>
+<section class="kaca">
+<div class="atas"><div class="tab"><button data-t="jam" aria-pressed="true">Per Jam</button><button data-t="hari" aria-pressed="false">Harian</button><button data-t="minggu" aria-pressed="false">Mingguan</button></div>
+<div><button class="panah" id="mundur" aria-label="Sebelumnya">‹</button> <button class="panah" id="maju" aria-label="Berikutnya">›</button></div></div>
+<div id="deret"></div>
+</section>
+<section class="kaca" id="hujanJam"><h2 id="judulHujan">Hujan 12 jam ke depan</h2><p id="kapanHujan"></p><div id="grafik"></div></section>
+<section class="kaca" id="sorotan"><h2>Sorotan hari ini</h2><div class="kisi" id="kisi"></div></section>
+<section class="kaca"><div class="atas"><h2>Radar dan Peta</h2><div class="tab"><button type="button" data-lapis="radar" aria-pressed="true">Radar</button><button type="button" data-lapis="rain" aria-pressed="false">Prakiraan hujan</button></div></div>
+<p class="ket" id="ketPeta"></p><iframe id="peta" title="Peta hujan dari Windy.com" loading="lazy"></iframe></section>
+<footer><p id="status" aria-live="polite"></p><p>Data: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Pencarian lokasi: Nominatim, data © kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Proyek belajar, bukan peringatan resmi.</p></footer>
+</main>
+<script src="wilayah.js"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>
