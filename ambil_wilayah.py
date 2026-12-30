@@ -1,5 +1,6 @@
 """Jalankan SEKALI: python ambil_wilayah.py  -> membuat wilayah.js (kecamatan dan kelurahan Kota Medan)."""
 import json
+from pathlib import Path
 import time
 import requests
 
@@ -29,6 +30,6 @@ for i in range(0, len(ids), 50):
 
 if not wilayah:
     raise SystemExit("Tidak ada wilayah yang didapat. wilayah.js tidak dibuat.")
-with open("wilayah.js", "w", encoding="utf-8") as f:
+with open(Path(__file__).parent / "public" / "wilayah.js", "w", encoding="utf-8") as f:
     f.write("window.WILAYAH = " + json.dumps(list(wilayah.values()), ensure_ascii=False) + ";\n")
 print("wilayah.js dibuat:", len(wilayah), "wilayah")

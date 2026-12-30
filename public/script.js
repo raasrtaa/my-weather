@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const MEDAN = { nama: "Kota Medan, Sumatera Utara", lat: 3.5952, lon: 98.6722, medan: true };
-const API_MODEL = "http://127.0.0.1:8000/prediksi";
+const API_MODEL = location.protocol === "file:" ? "http://127.0.0.1:8000/prediksi" : "/prediksi";
 const kurangGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let tempat = MEDAN, data, aqi, tab = "jam", nomor = 0;
 try { tempat = JSON.parse(localStorage.getItem("lokasi")) || MEDAN; } catch {}
@@ -248,7 +248,7 @@ const cocok = (kata) => DAFTAR.filter((t) => rapat(t.nama.split(", Kota ")[0].re
 $("kata").oninput = () => {
   const kata = $("kata").value.trim();
   if (rapat(kata).length < 2) { $("saran").hidden = true; return; }
-  if (!DAFTAR.length) return pesan("Daftar wilayah belum dibuat. Tekan Cari.");
+  if (!DAFTAR.length) { $("saran").hidden = true; return; }
   const hasil = cocok(kata);
   if (hasil.length) tampilSaran(hasil); else pesan("Tidak ada di daftar. Tekan Cari.");
 };
@@ -257,7 +257,7 @@ $("cari").onsubmit = async (e) => {
   const kata = $("kata").value.trim();
   if (rapat(kata).length < 3) return pesan("Ketik minimal 3 huruf.");
   if (cocok(kata).length) return tampilSaran(cocok(kata));
-  pesan("Mencari…");
+  pesan("Mencari....");
   try {
     const hasil = await ambil(OSM + "search?" + new URLSearchParams({ q: kata, format: "jsonv2", addressdetails: 1,
       viewbox: KOTAK_MEDAN, bounded: 1, "accept-language": "id", limit: 8 }));

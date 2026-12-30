@@ -1,16 +1,23 @@
 # Jalankan latih.py dulu, lalu: uvicorn app:app
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 import joblib
 import pandas as pd
 import requests
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from fitur import BATAS_LAT, BATAS_LON, ambil, fitur_semua
 
 app = FastAPI(title="Prediksi Hujan Harian Medan")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])  # untuk uji lokal
-paket = joblib.load("model_medan_v2.joblib")
+paket = joblib.load(Path(__file__).parent / "model_medan_v2.joblib")
+
+
+@app.get("/", include_in_schema=False)
+def beranda():
+    return RedirectResponse("/index.html")  # file di public/ disajikan oleh Vercel
 
 
 @app.get("/prediksi")
